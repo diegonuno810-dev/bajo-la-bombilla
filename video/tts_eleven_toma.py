@@ -15,7 +15,7 @@ if not os.path.exists(js):
     body = {"text": TEXT, "model_id": "eleven_multilingual_v2", "language_code": "es", "seed": 1234,
             "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": SPEED}}
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128",
-                                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **({"xi-api-key": os.environ["ELEVENLABS_API_KEY"]} if os.environ.get("ELEVENLABS_API_KEY") else {})})
     try: r = json.load(urllib.request.urlopen(req, timeout=300))
     except urllib.error.HTTPError as e: sys.exit(f"ElevenLabs respondió {e.code}: {e.read()[:300]!r}")
     json.dump(r, open(js, "w"))
