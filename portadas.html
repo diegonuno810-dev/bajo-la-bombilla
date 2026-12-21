@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plantilla de portadas — Ámbar de bombilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E0B09; --brown:#2A1D15; --brown2:#3D2A1C; --amber:#E8A33D;
+    --amber-hi:#FFD38A; --red:#8C1C13; --red-hi:#C4352A; --bone:#E9DCC4; --muted:#B49F86;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;font-family:Inter,sans-serif;color:#fff}
+
+  /* ---------- PORTADA (1080x1440 = recorte 3:4 que enseña el perfil) ---------- */
+  .cover{width:1080px;height:1440px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 52%, rgba(232,163,61,.22) 0%, rgba(232,163,61,0) 70%),
+      radial-gradient(circle at 50% 50%, #33231a 0%, var(--brown) 40%, var(--ink) 92%);
+  }
+  .cover::before{ /* rejilla en perspectiva, como el suelo del campo de la referencia */
+    content:"";position:absolute;left:-30%;right:-30%;bottom:-8%;height:46%;
+    background-image:linear-gradient(rgba(232,163,61,.10) 2px,transparent 2px),
+                     linear-gradient(90deg,rgba(232,163,61,.10) 2px,transparent 2px);
+    background-size:90px 90px;transform:perspective(700px) rotateX(62deg);transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 95%);mask-image:linear-gradient(to top,#000 10%,transparent 95%);
+  }
+  .cover::after{ /* grano + viñeta */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+  }
+  .tag{position:absolute;top:44px;left:56px;font:800 26px Inter;letter-spacing:.18em;color:var(--amber);z-index:3}
+  .tag i{display:inline-block;width:14px;height:14px;background:var(--red-hi);border-radius:50%;margin-right:12px;vertical-align:2px;box-shadow:0 0 12px var(--red-hi)}
+  .title{position:absolute;top:96px;left:0;right:0;text-align:center;z-index:3;
+    font-family:"Bebas Neue";line-height:.86;letter-spacing:.01em;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+  .title .w{color:#fff;font-size:150px;display:block}
+  .title .a{color:var(--amber);font-size:190px;display:block}
+  .title .s{color:#fff;font-size:118px;display:block}
+  .title u{text-decoration:none;border-bottom:10px solid var(--amber)}
+  .sub{font:italic 500 46px "Playfair Display";color:var(--muted);margin-top:26px;letter-spacing:0;text-shadow:none}
+  .art{position:absolute;left:0;right:0;bottom:170px;display:flex;justify-content:center;z-index:2}
+  .chips{position:absolute;bottom:58px;left:0;right:0;display:flex;justify-content:center;gap:22px;z-index:3}
+  .chip{font:800 34px Inter;letter-spacing:.06em;padding:16px 30px;border-radius:12px;text-transform:uppercase}
+  .chip.red{background:var(--red-hi);color:#fff}
+  .chip.out{border:4px solid var(--amber);color:var(--amber);background:rgba(14,11,9,.6)}
+  .chip.save{background:#fff;color:var(--red);transform:rotate(-3deg);font-family:"Bebas Neue";font-size:56px;padding:8px 30px}
+  .chip.save::before{content:"🔖 ";font-size:34px}
+  .mini{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:absolute;bottom:170px;left:60px;right:60px;z-index:3}
+  .mini span{font:700 30px Inter;color:#fff;border:2px solid rgba(232,163,61,.55);background:rgba(14,11,9,.75);padding:12px 22px;border-radius:10px}
+  .mini b{color:var(--amber);margin-right:10px}
+  .mark{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:800 20px Inter;letter-spacing:.2em;color:rgba(233,220,196,.28);z-index:3}
+
+  /* ---------- MOCKUP DE PERFIL ---------- */
+  .phone{width:924px;margin:0 auto;background:#000;padding-bottom:30px}
+  .bar{display:flex;align-items:center;gap:28px;padding:40px 40px 20px;font:700 44px Inter}
+  .bar .back{font-size:60px;font-weight:300}
+  .head{display:flex;align-items:center;gap:50px;padding:10px 40px}
+  .avatar{width:180px;height:180px;border-radius:50%;padding:7px;background:conic-gradient(var(--amber),var(--red-hi),var(--amber))}
+  .avatar div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#6b4a26,var(--ink) 70%);border:6px solid #000;display:flex;align-items:center;justify-content:center}
+  .stats{display:flex;gap:56px;text-align:center}
+  .stats b{display:block;font:800 40px Inter}
+  .stats span{font:500 28px Inter;color:#ddd}
+  .bio{padding:24px 40px;font:500 31px/1.45 Inter}
+  .bio .n{font-weight:800}
+  .bio .l{color:#8fb3ff}
+  .btns{display:flex;gap:14px;padding:6px 40px 26px}
+  .btns div{flex:1;text-align:center;padding:20px;border-radius:16px;font:700 32px Inter;background:#262626}
+  .btns .f{background:#4a5cff}
+  .hl{display:flex;gap:34px;padding:4px 40px 30px}
+  .hl div{text-align:center;font:500 24px Inter;color:#ddd}
+  .hl i{display:flex;width:120px;height:120px;border-radius:50%;border:3px solid #444;margin-bottom:10px;align-items:center;justify-content:center;font:normal 52px "Bebas Neue";color:var(--amber);background:radial-gradient(circle,#2A1D15,#0E0B09)}
+  .tabs{display:flex;justify-content:space-around;border-top:1px solid #222;padding:24px 0 0}
+  .tabs span{width:70px;height:6px;background:#fff;display:block;margin:20px auto 0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+  .cell{aspect-ratio:3/4;overflow:hidden;position:relative}
+  .cell .cover{transform:scale(calc(306/1080));transform-origin:top left;position:absolute;top:0;left:0}
+  .cell .play{position:absolute;top:14px;right:14px;width:40px;height:40px;border:4px solid #fff;border-radius:10px;z-index:5;background:rgba(0,0,0,.25)}
+  .cell .play::after{content:"";position:absolute;left:12px;top:7px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const A='#E8A33D',AH='#FFD38A',R='#C4352A',RD='#8C1C13',B='#2A1D15',B2='#3D2A1C',I='#0E0B09',BN='#E9DCC4';
+const glow=`<defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${AH}" stop-opacity=".9"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="${AH}" stop-opacity=".7"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></linearGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs>`;
+
+const art={
+ ascensor:`<svg width="760" height="700" viewBox="0 0 760 700">${glow}
+  <rect x="150" y="40" width="460" height="120" rx="14" fill="${I}" stroke="${B2}" stroke-width="8"/>
+  <circle cx="380" cy="100" r="70" fill="url(#g)" opacity=".6"/>
+  <text x="380" y="132" text-anchor="middle" font-family="Bebas Neue" font-size="96" fill="${AH}">▼ 9</text>
+  <rect x="130" y="190" width="500" height="500" fill="${B2}"/>
+  <rect x="160" y="215" width="440" height="475" fill="#050403"/>
+  <rect x="160" y="215" width="170" height="475" fill="#5b4632"/><rect x="430" y="215" width="170" height="475" fill="#5b4632"/>
+  <line x1="245" y1="215" x2="245" y2="690" stroke="#463524" stroke-width="4"/><line x1="515" y1="215" x2="515" y2="690" stroke="#463524" stroke-width="4"/>
+  <path d="M330 690 L430 690 L560 700 L200 700Z" fill="${A}" opacity=".15"/>
+  <g fill="${BN}" opacity=".85"><circle cx="365" cy="430" r="6"/><circle cx="395" cy="430" r="6"/></g>
+  <rect x="650" y="400" width="44" height="110" rx="8" fill="${I}" stroke="${B2}" stroke-width="4"/><circle cx="672" cy="430" r="10" fill="${R}"/><circle cx="672" cy="476" r="10" fill="#555"/></svg>`,
+
+ timbre:`<svg width="760" height="700" viewBox="0 0 760 700">${glow}
+  <path d="M260 120 q120-90 240 0 l40 330 h-320z" fill="#050403"/>
+  <g fill="${AH}"><ellipse cx="335" cy="230" rx="14" ry="8"/><ellipse cx="425" cy="230" rx="14" ry="8"/></g>
+  <ellipse cx="380" cy="420" rx="300" ry="70" fill="url(#g)" opacity=".35"/>
+  <rect x="40" y="440" width="680" height="260" fill="${B2}"/><rect x="40" y="430" width="680" height="30" fill="#5b4632"/>
+  <ellipse cx="380" cy="430" rx="110" ry="18" fill="#1a120c"/>
+  <path d="M290 428 a90 90 0 0 1 180 0z" fill="${A}"/><rect x="372" y="318" width="16" height="22" rx="4" fill="${AH}"/>
+  <path d="M310 410 a70 70 0 0 1 40-60" stroke="${AH}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
+  <text x="560" y="350" font-family="Bebas Neue" font-size="110" fill="${R}" transform="rotate(-10 560 350)">¡DING!</text>
+  <path d="M500 380 l30-20 M505 410 l40 -5" stroke="${R}" stroke-width="8" stroke-linecap="round"/></svg>`,
+
+ mirilla:`<svg width="760" height="700" viewBox="0 0 760 700">${glow}
+  <rect x="150" y="0" width="460" height="700" fill="#4a3322"/>
+  <rect x="190" y="40" width="380" height="250" fill="none" stroke="#5c412c" stroke-width="10"/><rect x="190" y="340" width="380" height="330" fill="none" stroke="#5c412c" stroke-width="10"/>
+  <circle cx="380" cy="300" r="170" fill="url(#g)" opacity=".35"/>
+  <circle cx="380" cy="300" r="110" fill="#8a6a3a"/><circle cx="380" cy="300" r="88" fill="#050403"/>
+  <ellipse cx="380" cy="300" rx="70" ry="44" fill="${BN}"/><circle cx="380" cy="300" r="32" fill="${RD}"/><circle cx="380" cy="300" r="15" fill="#000"/><circle cx="390" cy="290" r="6" fill="#fff"/>
+  <path d="M310 300 q70 -70 140 0" stroke="#050403" stroke-width="10" fill="none"/>
+  <circle cx="520" cy="480" r="22" fill="${A}"/><rect x="510" y="480" width="70" height="20" rx="8" fill="${A}"/></svg>`,
+
+ movil:`<svg width="760" height="700" viewBox="0 0 760 700">${glow}
+  <circle cx="380" cy="350" r="300" fill="url(#g)" opacity=".25"/>
+  <rect x="210" y="20" width="340" height="680" rx="50" fill="#0a0807" stroke="#5b4632" stroke-width="10"/>
+  <rect x="330" y="40" width="100" height="22" rx="11" fill="#000"/>
+  <text x="380" y="190" text-anchor="middle" font-family="Inter" font-weight="800" font-size="96" fill="${BN}">03:07</text>
+  <text x="380" y="232" text-anchor="middle" font-family="Inter" font-size="24" fill="#9c8a74">sábado, 31 de octubre</text>
+  <rect x="236" y="290" width="288" height="110" rx="18" fill="#e9dcc4" opacity=".92"/>
+  <rect x="252" y="306" width="34" height="34" rx="8" fill="#3dbb4b"/><text x="298" y="332" font-family="Inter" font-weight="800" font-size="24" fill="#111">Mamá</text>
+  <text x="252" y="378" font-family="Inter" font-size="22" fill="#222">Estoy en la puerta. Ábreme.</text>
+  <rect x="236" y="420" width="288" height="110" rx="18" fill="#e9dcc4"/>
+  <rect x="252" y="436" width="34" height="34" rx="8" fill="#3dbb4b"/><text x="298" y="462" font-family="Inter" font-weight="800" font-size="24" fill="#111">Mamá</text>
+  <text x="252" y="508" font-family="Inter" font-weight="800" font-size="22" fill="${RD}">No abras. No soy yo.</text></svg>`,
+
+ tren:`<svg width="760" height="700" viewBox="0 0 760 700">${glow}
+  <rect x="40" y="40" width="680" height="560" rx="60" fill="#5b4632"/><rect x="80" y="80" width="600" height="480" rx="40" fill="#07090c"/>
+  <g stroke="${A}" stroke-width="6" opacity=".7" stroke-linecap="round"><line x1="100" y1="200" x2="300" y2="200"/><line x1="360" y1="330" x2="660" y2="330"/><line x1="120" y1="450" x2="260" y2="450"/></g>
+  <g stroke="#8aa" stroke-width="2" opacity=".35"><line x1="200" y1="100" x2="180" y2="160"/><line x1="500" y1="120" x2="480" y2="190"/><line x1="600" y1="380" x2="580" y2="440"/><line x1="300" y1="500" x2="280" y2="550"/></g>
+  <path d="M430 560 v-160 q0-70 70-80 q-40-20-40-70 a60 60 0 0 1 120 0 q0 50-40 70 q70 10 70 80 v160z" fill="${BN}" opacity=".13"/>
+  <g fill="${R}"><circle cx="512" cy="300" r="7"/><circle cx="550" cy="300" r="7"/></g>
+  <rect x="40" y="600" width="680" height="100" fill="${B2}"/></svg>`,
+
+ atico:`<svg width="760" height="700" viewBox="0 0 760 700">${glow}
+  <path d="M0 0 h760 v200 l-120 60 h-520 l-120 -60z" fill="#3a281b"/>
+  <path d="M220 90 h320 l40 150 h-400z" fill="#050403"/>
+  <path d="M220 90 h320 l-30 -70 h-260z" fill="#5b4632"/>
+  <g fill="${BN}"><path d="M320 240 q-6 60 6 110 q10 6 16 -2 q-4 -50 -2 -108z"/><path d="M350 240 q-2 70 8 130 q10 6 16 -2 q-6 -60 -4 -128z"/><path d="M382 240 q2 66 10 120 q10 6 15 -3 q-6 -55 -6 -117z"/><path d="M412 240 q6 50 14 90 q10 4 14 -4 q-8 -45 -10 -86z"/></g>
+  <g stroke="#7a5a3a" stroke-width="16" stroke-linecap="round"><line x1="300" y1="700" x2="330" y2="330"/><line x1="470" y1="700" x2="440" y2="330"/></g>
+  <g stroke="#7a5a3a" stroke-width="12"><line x1="304" y1="640" x2="466" y2="640"/><line x1="310" y1="560" x2="460" y2="560"/><line x1="316" y1="480" x2="454" y2="480"/><line x1="322" y1="400" x2="448" y2="400"/></g>
+  <circle cx="600" cy="420" r="90" fill="url(#g)" opacity=".5"/><line x1="600" y1="200" x2="600" y2="380" stroke="#222" stroke-width="4"/><circle cx="600" cy="400" r="22" fill="${AH}"/></svg>`,
+
+ foto:`<svg width="760" height="700" viewBox="0 0 760 700">${glow}
+  <g transform="rotate(-4 380 350)"><rect x="70" y="40" width="620" height="600" fill="${BN}"/><rect x="100" y="70" width="560" height="440" fill="#4b3a2a"/>
+  <g fill="#1c140e">${[0,1,2].map(r=>[0,1,2,3,4,5].map(c=>`<circle cx="${150+c*92}" cy="${150+r*120}" r="28"/><rect x="${126+c*92}" y="${176+r*120}" width="48" height="60" rx="18"/>`).join('')).join('')}</g>
+  <circle cx="560" cy="270" r="28" fill="#0a0706"/><rect x="536" y="296" width="48" height="60" rx="18" fill="#0a0706"/>
+  <g fill="${AH}"><circle cx="550" cy="268" r="5"/><circle cx="570" cy="268" r="5"/></g>
+  <circle cx="560" cy="290" r="66" fill="none" stroke="${R}" stroke-width="9"/><circle cx="560" cy="290" r="90" fill="none" stroke="${R}" stroke-width="3" opacity=".6"/>
+  <text x="380" y="590" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="42" fill="#3a2a1d">3.º B — curso 1998 · 18 alumnos</text></g></svg>`,
+
+ faro:`<svg width="760" height="700" viewBox="0 0 760 700">${glow}
+  <path d="M380 150 L-40 20 L-40 330z" fill="url(#beam)" opacity=".55" transform="scale(-1 1) translate(-760 0)"/>
+  <path d="M380 150 L-40 40 L-40 300z" fill="url(#beam)" opacity=".35"/>
+  <circle cx="380" cy="150" r="70" fill="url(#g)"/>
+  <path d="M340 120 h80 l10 -40 h-100z" fill="${RD}"/><rect x="345" y="120" width="70" height="60" fill="${AH}"/>
+  <path d="M330 180 h100 l40 420 h-180z" fill="${BN}"/><path d="M322 270 h116 l8 70 h-132z M306 420 h148 l8 70 h-164z" fill="${RD}"/>
+  <rect x="368" y="520" width="24" height="60" fill="#120c08"/>
+  <path d="M0 600 q90 -30 190 0 t190 0 t190 0 t190 0 v100 h-760z" fill="#0b0d10"/><path d="M0 630 q90 -25 190 0 t190 0 t190 0 t190 0" stroke="${A}" stroke-width="3" fill="none" opacity=".4"/></svg>`,
+
+ normas:`<svg width="760" height="560" viewBox="0 0 760 560">${glow}
+  <circle cx="380" cy="300" r="260" fill="url(#g)" opacity=".3"/>
+  <g transform="rotate(3 380 280)"><rect x="200" y="40" width="360" height="460" fill="${BN}"/><rect x="330" y="20" width="100" height="40" fill="#c9b58f" opacity=".8"/>
+  <text x="380" y="130" text-anchor="middle" font-family="Bebas Neue" font-size="80" fill="#1a120c">NORMAS</text>
+  <g font-family="Bebas Neue" font-size="50" fill="#1a120c"><text x="236" y="220">1. APAGA LA LUZ</text><text x="236" y="300">2. NO ABRAS</text><text x="236" y="380">3. NO CONTESTES</text></g>
+  <path d="M236 420 h170" stroke="${RD}" stroke-width="6"/><text x="236" y="470" font-family="Bebas Neue" font-size="50" fill="${RD}">4. ???</text></g></svg>`
+};
+
+const covers=[
+ {tag:'EL HOSTAL · PARTE 2',t:[['w','ELEGISTEIS'],['a','LA B'],],sub:'Y la habitación 9 estaba abierta',art:'timbre',chips:[['red','PARTE 2'],['out','¿A o B?']]},
+ {tag:'EL HOSTAL · PARTE 1',t:[['w','NO EXISTE LA'],['a','HABITACIÓN 9'],],sub:'El hostal tiene ocho habitaciones',art:'ascensor',chips:[['red','PARTE 1'],['out','¿A o B?']]},
+ {tag:'TURNO DE NOCHE',t:[['w','SI TRABAJAS DE'],['a','NOCHE'],],sub:'Las 3 normas que nadie te explica',art:'normas',mini:[['1','LUZ'],['2','PUERTA'],['3','TIMBRE']],chips:[['save','GUÁRDALO']]},
+ {tag:'MENSAJES',t:[['w','NO ABRAS'],['a','SI ES MAMÁ'],],sub:'Dos mensajes. Uno no es suyo.',art:'movil',chips:[['red','PARTE 1'],['out','¿A o B?']]},
+ {tag:'EL FARO · PARTE 1',t:[['w','EL FARO QUE'],['a','NO SE APAGA'],],sub:'El farero murió en 1974',art:'faro',chips:[['red','PARTE 1'],['out','¿A o B?']]},
+ {tag:'SERIE NUEVA',t:[['w','LA FOTO'],['a','TIENE UNO MÁS'],],sub:'18 alumnos. 19 caras.',art:'foto',chips:[['out','¿QUIÉN ES?']]},
+ {tag:'EL ÁTICO · PARTE 1',t:[['w','QUIEN SUBE'],['a','NO BAJA'],],sub:'La trampilla está abierta desde dentro',art:'atico',chips:[['red','PARTE 1'],['out','¿A o B?']]},
+ {tag:'NOCHE 1',t:[['w','NO MIRES POR'],['a','LA MIRILLA'],],sub:'Llevan tres noches llamando',art:'mirilla',chips:[['red','PARTE 1'],['out','¿A o B?']]},
+ {tag:'EL ÚLTIMO TREN',t:[['w','EL TREN QUE'],['a','NO PARA'],],sub:'Llevas 4 horas sin ver una estación',art:'tren',chips:[['red','PARTE 1'],['out','¿A o B?']]},
+];
+const HANDLE='@BAJOLABOMBILLA';
+function cover(c){
+  return `<div class="cover"><div class="tag"><i></i>${c.tag}</div>
+  <div class="title">${c.t.map(([k,v])=>`<span class="${k}">${v}</span>`).join('')}<div class="sub">${c.sub}</div></div>
+  <div class="art">${art[c.art]}</div>
+  ${c.mini?`<div class="mini">${c.mini.map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join('')}</div>`:''}
+  <div class="chips">${c.chips.map(([k,v])=>`<div class="chip ${k}">${v}</div>`).join('')}</div>
+  <div class="mark">${HANDLE}</div></div>`;
+}
+const mode=new URLSearchParams(location.search).get('m')||'perfil';
+const root=document.getElementById('root');
+if(mode==='perfil'){
+  root.innerHTML=`<div class="phone">
+  <div class="bar"><span class="back">‹</span>bajolabombilla</div>
+  <div class="head"><div class="avatar"><div><svg width="90" height="120" viewBox="0 0 90 120"><circle cx="45" cy="50" r="40" fill="${A}"/><circle cx="45" cy="50" r="60" fill="${A}" opacity=".15"/><rect x="30" y="85" width="30" height="26" rx="4" fill="#5b4632"/><path d="M33 50 l6 20 l6 -20 l6 20 l6 -20" stroke="${I}" stroke-width="4" fill="none"/></svg></div></div>
+   <div class="stats"><div><b>48</b><span>posts</span></div><div><b>12,4K</b><span>seguidores</span></div><div><b>3</b><span>seguidos</span></div></div></div>
+  <div class="bio"><div class="n">Bajo la bombilla</div>🕯️ Historias de miedo por partes<br>🅰️🅱️ Tú decides cómo sigue en comentarios<br>👇 Nueva parte cada noche · 23:00</div>
+  <div class="btns"><div class="f">Seguir</div><div>Mensaje</div></div>
+  <div class="hl">${['HOSTAL','FARO','ÁTICO','TREN','NORMAS'].map(h=>`<div><i>${h[0]}</i>${h}</div>`).join('')}</div>
+  <div class="tabs"><div>▦<span></span></div><div>▶</div><div>⟳</div><div>◎</div></div>
+  <div class="grid">${covers.map(c=>`<div class="cell"><div class="play"></div>${cover(c)}</div>`).join('')}</div></div>`;
+} else {
+  root.innerHTML=cover(covers[+mode]);
+}
+</script>
+</body>
+</html>
