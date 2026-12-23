@@ -1,16 +1,20 @@
-"""Locución en UNA sola toma continua con ElevenLabs (sin cortes entre frases).
+"""Locución del episodio en UNA sola toma continua con ElevenLabs (sin cortes entre frases).
 Los planos se colocan según los tiempos exactos de cada palabra; el audio no se recorta.
-Uso: python3 tts_eleven_toma.py voice_id [velocidad]"""
+Uso: python3 motor/voz.py episodios/<carpeta>
+Lee guion.json y episodio.json (voz, velocidad) y escribe en <carpeta>/build/."""
 import json, os, sys, base64, subprocess, wave, urllib.request
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from shots import SHOTS
 from captions import chunks_for
-VOICE = sys.argv[1]; SPEED = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
-OUT = os.path.join(HERE, "build"); CACHE = os.path.join(OUT, "el", VOICE); os.makedirs(CACHE, exist_ok=True)
+EPD = os.path.abspath(sys.argv[1])
+EPI = json.load(open(os.path.join(EPD, "episodio.json")))
+SHOTS = [(g["id"], g["escena"], g["texto"], 0, g.get("efectos", [])) for g in json.load(open(os.path.join(EPD, "guion.json")))]
+VOICE = EPI["voz"]; SPEED = float(EPI.get("velocidad", 1.0))
+OUT = os.path.join(EPD, "build"); CACHE = os.path.join(OUT, "el", VOICE); os.makedirs(CACHE, exist_ok=True)
 SR = 44100; LEAD = 0.6; TAIL = 2.2
 TEXT = " ".join(s[2] for s in SHOTS)
-js = os.path.join(CACHE, f"toma_v{SPEED}.json")
+import hashlib
+js = os.path.join(CACHE, f"toma_v{SPEED}_{hashlib.sha1(TEXT.encode()).hexdigest()[:10]}.json")  # cambia si cambia el guion
 if not os.path.exists(js):
     body = {"text": TEXT, "model_id": "eleven_multilingual_v2", "language_code": "es", "seed": 1234,
             "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": SPEED}}
@@ -32,7 +36,7 @@ for c, s, e in zip(al["characters"], al["character_start_times_seconds"], al["ch
 if cur: words.append(cur)
 assert len(words) == len(TEXT.split()), (len(words), len(TEXT.split()))
 
-timeline = {"shots": [], "sr": SR}; k = 0
+timeline = {"shots": [], "sr": SR, "etiqueta": EPI.get("etiqueta", ""), "cuenta": EPI.get("cuenta", "")}; k = 0
 for sid, scene, text, pause, sfx in SHOTS:
     tw = text.split(); wt = words[k:k + len(tw)]; k += len(tw)
     st = LEAD + wt[0][0]

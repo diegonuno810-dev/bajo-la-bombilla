@@ -1,0 +1,337 @@
+[
+ {
+  "id": "s1",
+  "escena": "ext_hostal",
+  "texto": "Aceptas un trabajo de recepcionista de noche en un hostal de montaña.",
+  "efectos": [
+   [
+    "wind",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s2",
+  "escena": "owner_keys",
+  "texto": "El dueño te da las llaves y una sola advertencia:",
+  "efectos": [
+   [
+    "keys",
+    0.8
+   ]
+  ]
+ },
+ {
+  "id": "s3",
+  "escena": "owner_close",
+  "texto": "«Si alguien baja de la habitación nueve, no le mires a los ojos».",
+  "efectos": []
+ },
+ {
+  "id": "s4",
+  "escena": "key_rack",
+  "texto": "El hostal tiene ocho habitaciones.",
+  "efectos": [
+   [
+    "hit",
+    1.2
+   ]
+  ]
+ },
+ {
+  "id": "s5",
+  "escena": "snow_road",
+  "texto": "Fuera hay tormenta de nieve. La carretera está cortada.",
+  "efectos": [
+   [
+    "wind",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s6",
+  "escena": "phone_nosignal",
+  "texto": "Tu móvil no tiene cobertura.",
+  "efectos": []
+ },
+ {
+  "id": "s7",
+  "escena": "landline",
+  "texto": "Solo funciona el teléfono fijo del mostrador.",
+  "efectos": []
+ },
+ {
+  "id": "s8",
+  "escena": "rules",
+  "texto": "En el mostrador hay una hoja pegada con celo. Tres normas:",
+  "efectos": [
+   [
+    "paper",
+    0.2
+   ]
+  ]
+ },
+ {
+  "id": "s9",
+  "escena": "lobby_lamp",
+  "texto": "A las tres, apaga la luz del vestíbulo.",
+  "efectos": [
+   [
+    "click",
+    2.0
+   ]
+  ]
+ },
+ {
+  "id": "s10",
+  "escena": "front_door",
+  "texto": "No abras la puerta a nadie que no traiga llave.",
+  "efectos": [
+   [
+    "wind",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s11",
+  "escena": "bell",
+  "texto": "Y si suena el timbre del mostrador y no hay nadie…",
+  "efectos": []
+ },
+ {
+  "id": "s12",
+  "escena": "bell_dark",
+  "texto": "no contestes.",
+  "efectos": [
+   [
+    "hit",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s13",
+  "escena": "ledger",
+  "texto": "Abres el libro de registro. Ocho huéspedes.",
+  "efectos": [
+   [
+    "paper",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s14",
+  "escena": "ledger_line9",
+  "texto": "Pero hay una novena línea, escrita hoy… con tu letra.",
+  "efectos": []
+ },
+ {
+  "id": "s15",
+  "escena": "ledger_name",
+  "texto": "Tu nombre. Habitación nueve.",
+  "efectos": [
+   [
+    "hit",
+    0.9
+   ]
+  ]
+ },
+ {
+  "id": "s16",
+  "escena": "clock",
+  "texto": "A las tres y siete, el ascensor se pone en marcha solo.",
+  "efectos": [
+   [
+    "tick",
+    0
+   ],
+   [
+    "elevator",
+    1.6
+   ]
+  ]
+ },
+ {
+  "id": "s17",
+  "escena": "elev_down",
+  "texto": "Baja.",
+  "efectos": []
+ },
+ {
+  "id": "s18",
+  "escena": "elev_9",
+  "texto": "El número se detiene en el nueve.",
+  "efectos": [
+   [
+    "chime",
+    0.9
+   ]
+  ]
+ },
+ {
+  "id": "s19",
+  "escena": "elev_open",
+  "texto": "Las puertas se abren en el vestíbulo. Dentro…",
+  "efectos": [
+   [
+    "doors",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s20",
+  "escena": "elev_empty",
+  "texto": "no hay nadie.",
+  "efectos": []
+ },
+ {
+  "id": "s21",
+  "escena": "footsteps",
+  "texto": "Pero oyes pasos sobre la moqueta. Acercándose.",
+  "efectos": [
+   [
+    "steps",
+    0.6
+   ]
+  ]
+ },
+ {
+  "id": "s22",
+  "escena": "bell_ding",
+  "texto": "Ding. El timbre del mostrador.",
+  "efectos": [
+   [
+    "ding",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s23",
+  "escena": "pov_drawer",
+  "texto": "No levantas la vista. Abres el cajón para no mirar,",
+  "efectos": [
+   [
+    "drawer",
+    1.8
+   ]
+  ]
+ },
+ {
+  "id": "s24",
+  "escena": "badges",
+  "texto": "y dentro hay siete placas de recepcionista. Siete nombres.",
+  "efectos": []
+ },
+ {
+  "id": "s25",
+  "escena": "badge_close",
+  "texto": "Cada una con una fecha, de una sola noche.",
+  "efectos": []
+ },
+ {
+  "id": "s26",
+  "escena": "badge_tomorrow",
+  "texto": "La última fecha es mañana.",
+  "efectos": [
+   [
+    "hit",
+    0.8
+   ]
+  ]
+ },
+ {
+  "id": "s27",
+  "escena": "phone_ring",
+  "texto": "Entonces suena el teléfono fijo.",
+  "efectos": [
+   [
+    "ring",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s28",
+  "escena": "owner_phone",
+  "texto": "Es el dueño. Habla en voz baja: «¿Sigues ahí? Escúchame.",
+  "efectos": []
+ },
+ {
+  "id": "s29",
+  "escena": "owner_phone2",
+  "texto": "No existe la habitación nueve. Si ves ese número…",
+  "efectos": []
+ },
+ {
+  "id": "s30",
+  "escena": "elev_9_close",
+  "texto": "no es para un huésped. Es para ti».",
+  "efectos": [
+   [
+    "hit",
+    1.2
+   ]
+  ]
+ },
+ {
+  "id": "s31",
+  "escena": "pov_breath",
+  "texto": "Delante de ti, al otro lado del mostrador, alguien respira.",
+  "efectos": [
+   [
+    "breath",
+    1.5
+   ]
+  ]
+ },
+ {
+  "id": "s32",
+  "escena": "bell_ding2",
+  "texto": "Ding.",
+  "efectos": [
+   [
+    "ding",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s33",
+  "escena": "choice",
+  "texto": "¿Qué haces?",
+  "efectos": [
+   [
+    "whoosh",
+    0
+   ]
+  ]
+ },
+ {
+  "id": "s34",
+  "escena": "choiceA",
+  "texto": "La A: levantas la vista y le atiendes como a un huésped más.",
+  "efectos": []
+ },
+ {
+  "id": "s35",
+  "escena": "choiceB",
+  "texto": "O la B: sales corriendo escaleras arriba a buscar la habitación nueve.",
+  "efectos": []
+ },
+ {
+  "id": "s36",
+  "escena": "endcard",
+  "texto": "Sígueme para ver cómo sigue.",
+  "efectos": [
+   [
+    "hit",
+    0
+   ]
+  ]
+ }
+]

@@ -1,8 +1,7 @@
-# pesados / generados
+# generados / pesados
 *.mp4
 *.mp3
-video/build/
-video/tts/
-voces/
+episodios/*/build/
 node_modules/
+package*.json
 __pycache__/

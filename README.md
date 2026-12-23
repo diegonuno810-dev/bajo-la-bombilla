@@ -1,21 +1,20 @@
 # Bajo la bombilla — historias de miedo por partes
 
-Fábrica de vídeos verticales (1080×1920) para TikTok / Instagram.
+Fábrica de vídeos verticales (1080×1920) para TikTok / Instagram: guion → voz (ElevenLabs) → ilustraciones animadas → MP4.
 
-## Estructura
-- `portadas.html` — plantilla de portadas del perfil (paleta «Ámbar de bombilla»).
-- `video/shots.py` — guion del episodio dividido en planos (texto, escena, efectos).
-- `video/scenes.html` — ilustraciones vectoriales y animación de cada escena + subtítulos.
-- `video/tts_eleven_toma.py` — locución con ElevenLabs en una sola toma continua (sin cortes) y tiempos por palabra.
-- `video/audio.py` — mezcla de voz, música ambiente y efectos.
-- `video/render.js` — renderiza los fotogramas con Playwright.
+- `motor/` — motor común (plantilla visual, voz, audio, renderizado).
+- `episodios/<serie>-<n>/` — cada episodio: `guion.json`, `escenas.js`, `episodio.json`.
+- `portadas/` — plantilla de portadas del perfil.
+- Instrucciones completas para crear episodios: [`CLAUDE.md`](CLAUDE.md).
 
-## Generar un vídeo
+## Automático (GitHub Actions)
+Al subir o modificar `episodios/<carpeta>/episodio.json` en `main`, la acción **Fabricar vídeo** genera el MP4 y lo publica en *Releases*.
+También se puede lanzar a mano: pestaña **Actions → Fabricar vídeo → Run workflow** e indicar la carpeta (p. ej. `el-hostal-1`).
+Necesita el secreto `ELEVENLABS_API_KEY` (Settings → Secrets and variables → Actions).
+
+## En local
+Requisitos: Python 3 con numpy, Node con Playwright (Chromium), ffmpeg y la clave de ElevenLabs en `ELEVENLABS_API_KEY`.
 ```bash
-cd video
-python3 tts_eleven_toma.py <voice_id> 1.0   # voz (Bill: pqHfZKP75CvOlQylNhV4, Carmelo: 5egO01tkUjEzu7xSSE8M)
-python3 audio.py
-for w in 0 1 2 3; do node render.js $w 4 & done; wait
-ffmpeg -framerate 30 -i build/frames/f%05d.jpg -i build/mix.wav -c:v libx264 -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest salida.mp4
+motor/fabricar.sh episodios/el-hostal-1      # → episodios/el-hostal-1/build/video.mp4
+node motor/preview.js episodios/el-hostal-1  # un fotograma por plano en build/prev/
 ```
-Requisitos: Python 3 con numpy, Node con Playwright (Chromium), ffmpeg y una clave de ElevenLabs.

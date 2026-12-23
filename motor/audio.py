@@ -1,7 +1,8 @@
 """Mezcla: voz procesada + música ambiente oscura + efectos sintetizados en sus marcas de tiempo."""
 import json, subprocess, wave, os
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(HERE, "build")
+import sys
+B = os.path.join(os.path.abspath(sys.argv[1]), "build")  # uso: python3 motor/audio.py episodios/<carpeta>
 SR = 44100
 tl = json.load(open(os.path.join(B, "timeline.json")))
 DUR = tl["duration"] + 0.3
@@ -100,7 +101,8 @@ drone = sum(saw(f * (1 + d)) for f in (73.42, 110.0) for d in (-.003, .003)) * .
 drone = lp_fast(drone, 380) * (0.75 + 0.25 * np.sin(2 * np.pi * t / 9))
 high = np.sin(2 * np.pi * 1174.7 * t + 3 * np.sin(2 * np.pi * .2 * t)) * .02 * (0.5 + 0.5 * np.sin(2 * np.pi * t / 13))
 pulse = np.zeros(N)  # latido sordo en la parte final (tensión)
-for k, st in enumerate(np.arange(tl["shots"][30]["start"], tl["shots"][35]["start"], 0.9)):
+_sh = tl["shots"]; _ic = next((i for i, s in enumerate(_sh) if s["scene"].startswith("choice")), len(_sh) - 1)
+for k, st in enumerate(np.arange(_sh[max(0, _ic - 3)]["start"], _sh[_ic]["start"], 0.9)):  # tensión antes de la elección
     d = .3; tt = T(d); s = np.sin(2 * np.pi * 52 * tt) * np.exp(-tt / .08) * .5; i = int(st * SR); pulse[i:i + len(s)] += s
 music = drone + high + pulse
 music *= np.minimum(1, t / 2.5) * np.minimum(1, (DUR - t) / 2.5)

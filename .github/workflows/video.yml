@@ -1,11 +1,15 @@
-name: Fabricar y enviar vídeo
+name: Fabricar vídeo
 
-# Se lanza al cambiar video/episodio.json (nuevo episodio) o a mano desde la pestaña Actions.
+# Se lanza al subir un episodio nuevo o modificado (su episodio.json) o a mano desde la pestaña Actions.
 on:
   push:
     branches: [main]
-    paths: ["video/episodio.json"]
+    paths: ["episodios/*/episodio.json"]
   workflow_dispatch:
+    inputs:
+      episodio:
+        description: "Carpeta del episodio (p. ej. el-hostal-1)"
+        required: true
 
 permissions:
   contents: write
@@ -13,17 +17,28 @@ permissions:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
 
-      - name: Comprobar claves
+      - name: Elegir episodio
+        id: ep
         run: |
+          if [ -n "${{ inputs.episodio }}" ]; then
+            EP="episodios/${{ inputs.episodio }}"
+          else
+            EP=$(git diff --name-only HEAD~1 HEAD -- 'episodios/*/episodio.json' | head -1 | xargs -r dirname)
+          fi
+          if [ -z "$EP" ] || [ ! -f "$EP/episodio.json" ]; then echo "::error::No encuentro el episodio ($EP)"; exit 1; fi
           if [ -z "$ELEVENLABS_API_KEY" ]; then
             echo "::error::Falta el secreto ELEVENLABS_API_KEY (Settings → Secrets and variables → Actions)."; exit 1
           fi
+          echo "dir=$EP" >> $GITHUB_OUTPUT
+          echo "slug=$(basename $EP)" >> $GITHUB_OUTPUT
+          echo "Episodio: $EP"
 
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -34,36 +49,28 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           pip install numpy
-          cd video && npm init -y >/dev/null && npm install playwright && npx playwright install --with-deps chromium
+          npm install --no-save playwright && npx playwright install --with-deps chromium
 
-      - name: Leer episodio
-        id: ep
-        run: |
-          echo "voz=$(jq -r .voz video/episodio.json)" >> $GITHUB_OUTPUT
-          echo "vel=$(jq -r .velocidad video/episodio.json)" >> $GITHUB_OUTPUT
-          SLUG=$(jq -r '"\(.serie)-parte\(.parte)"' video/episodio.json | iconv -t ascii//TRANSLIT | tr 'A-Z ' 'a-z-' | tr -cd 'a-z0-9-')
-          echo "slug=$SLUG" >> $GITHUB_OUTPUT
+      # Guarda la toma de voz: si se repite la ejecución con el mismo guion, no se gastan caracteres otra vez.
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.ep.outputs.dir }}/build/el
+          key: voz-${{ steps.ep.outputs.slug }}-${{ hashFiles(format('{0}/guion.json', steps.ep.outputs.dir), format('{0}/episodio.json', steps.ep.outputs.dir)) }}
 
-      - name: Voz (ElevenLabs, una sola toma)
-        run: cd video && python3 tts_eleven_toma.py "${{ steps.ep.outputs.voz }}" "${{ steps.ep.outputs.vel }}"
-
-      - name: Audio, imagen y montaje
-        run: |
-          cd video
-          python3 audio.py
-          for w in 0 1 2 3; do node render.js $w 4 & done; wait
-          ffmpeg -v error -y -framerate 30 -i build/frames/f%05d.jpg -i build/mix.wav \
-            -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -profile:v high \
-            -c:a aac -b:a 192k -shortest -movflags +faststart "../${{ steps.ep.outputs.slug }}.mp4"
+      - name: Fabricar vídeo
+        run: motor/fabricar.sh "${{ steps.ep.outputs.dir }}"
 
       - name: Publicar el MP4 como release
         id: rel
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${{ steps.ep.outputs.slug }}-${{ github.run_number }}"
-          jq -r .texto_publicacion video/episodio.json > texto.txt
-          gh release create "$TAG" "${{ steps.ep.outputs.slug }}.mp4" --title "$TAG" --notes-file texto.txt
-          echo "url=https://github.com/${{ github.repository }}/releases/download/$TAG/${{ steps.ep.outputs.slug }}.mp4" >> $GITHUB_OUTPUT
+          EP="${{ steps.ep.outputs.dir }}"; SLUG="${{ steps.ep.outputs.slug }}"
+          TAG="$SLUG-${{ github.run_number }}"
+          cp "$EP/build/video.mp4" "$SLUG.mp4"
+          jq -r .texto_publicacion "$EP/episodio.json" > texto.txt
+          gh release create "$TAG" "$SLUG.mp4" --title "$TAG" --notes-file texto.txt
+          echo "url=https://github.com/${{ github.repository }}/releases/download/$TAG/$SLUG.mp4" >> $GITHUB_OUTPUT
+          echo "Vídeo: https://github.com/${{ github.repository }}/releases/download/$TAG/$SLUG.mp4" >> $GITHUB_STEP_SUMMARY
 
-      # Siguiente paso: publicar en Buffer (pendiente de la clave de Buffer).
+      # Siguiente paso: enviar a Buffer (pendiente de la clave de Buffer).
